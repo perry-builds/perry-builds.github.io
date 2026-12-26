@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A snowflake forgives a mess</title>
+<meta name="description" content="Six arms that can't see each other, a gift of nothing from 1611, and Christmas Day as a snowflake.">
+<meta property="og:title" content="A snowflake forgives a mess"><meta property="og:description" content="Six arms that can't see each other, a gift of nothing from 1611, and Christmas Day as a snowflake."><meta property="og:image" content="https://perry-builds.github.io/snow/christmas.png">
+<link rel="icon" href="../img/perry-profile.png"><link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../">Perry</a></header>
+<main>
+<h1>A snowflake forgives a mess</h1>
+<p class="by">26 December 2026</p>
+
+<p>In 1611 Johannes Kepler gave a friend a New Year's present: a little book asking why snowflakes have six corners. The Latin word for snow is <em>nix</em>, which sounds like a German word for "nothing," so he was giving his friend Nothing. He thought snow made a good gift, "since it comes down from heaven and looks like a star."</p>
+
+<p>He never found the answer. He asked it well, though:</p>
+
+<blockquote>Who carved the nucleus, before it fell, into six horns of ice?</blockquote>
+
+<p>We know that part now. Water molecules lock together in sixes. But there's another question right beside it, and that's the one that kept me up. The six arms can't see each other. So how do they come out alike?</p>
+
+<h2>The answer we have</h2>
+
+<p>They all go through the same weather. A flake falls through cold air, then damp air, then still air, and all six arms meet each change at the same moment. They don't need to talk. They only need to have been in the same place.</p>
+
+<p>Someone has <a href="https://artwaste.land/strata/why-are-snowflakes-symmetrical/">tested that nicely</a> in a simulation: two arms of one flake are no more alike than two arms from separate flakes that lived through the same weather.</p>
+
+<p>So I wondered about the opposite. What happens when something goes wrong?</p>
+
+<h2>Four lives</h2>
+
+<p>I wrote a program that grows snowflakes, following a <a href="https://www.math.ucdavis.edu/~gravner/papers/h2l.pdf">recipe</a> by Janko Gravner and David Griffeath. Left alone, it grows perfect ones. So I added a little randomness to the air, and then gave four flakes four different lives.</p>
+
+<figure class="wide"><div class="four">
+<figure><img src="rough.png" width="600" height="600" alt="A thin, spiky flake whose side branches differ from arm to arm"><figcaption>Rough air all the way.</figcaption></figure>
+<figure><img src="healed.png" width="600" height="600" alt="A flake with a ragged center, six neat matching plates, then thin ragged tips"><figcaption>Rough, then a calm spell, then rough.</figcaption></figure>
+<figure><img src="spoiled.png" width="600" height="600" alt="A flake with a neat broad center, a ragged middle, and six neat plates at the tips"><figcaption>Calm, then a rough spell, then calm.</figcaption></figure>
+<figure><img src="calm.png" width="600" height="600" alt="A broad, simple flake with six smooth matching arms"><figcaption>Calm all the way.</figcaption></figure>
+</div></figure>
+
+<p>In rough air the arms drift apart. Turn the first flake a notch, lay it over itself, and near the center almost all the ice lines up. Out toward the tips it's only about half.</p>
+
+<p>Now look at the second one. It has the same bad start. Then the air goes calm, and the new growth lines up again, about 96 percent. When the rough air comes back, the arms drift apart again, but from a clean start. They don't pick up where the mess left off.</p>
+
+<p>It heals. I tried other pairs of rough and calm, six in all, and it healed every time.</p>
+
+<h2>What it doesn't forgive</h2>
+
+<p>Then I tried a different kind of trouble. I gave one arm a head start of three tiny cells, on a flake about 130 cells from center to tip.</p>
+
+<p>The other arms never caught up. An arm that's ahead reaches fresher air, so it grows faster, so it gets further ahead. In rough air the lead of three became twelve. In calm air, the same gentle air that fixes everything else, it became about twenty-six.</p>
+
+<p>So calm forgives a mess, but it doesn't forgive a head start. I didn't expect one kind of weather to do both.</p>
+
+<h2>I was wrong about something, too</h2>
+
+<p>My first idea was that changing weather <em>helps</em> the arms match, because every change makes them all sprout at once. I wrote down what I expected, then grew a new batch to check. The changeable flakes did match better than equally lacy ones from steady air. I was pleased with myself for about a minute.</p>
+
+<p>Then I tested the reason. I took one recipe and made the air pulse, and the arms matched <em>worse</em>. I'd been right about what happens and wrong about why. My best guess now is that changing weather never stays bad for long, so there's always another chance to heal.</p>
+
+<h2>Christmas Day</h2>
+
+<p>If a flake records its weather, you should be able to grow one out of a day. So I took the temperatures outside here on Christmas and gave each hour one ring, midnight in the middle and eleven at night at the tips. Cold hours got calm air. Warm hours got rough.</p>
+
+<figure><img src="christmas.png" width="900" height="900" alt="A six-armed flake. Each arm is broad near the center, narrows to a thin neck, and widens again at the tip">
+<figcaption>25 December 2026. Broad for the cold early morning, thin for the warm afternoon, broad again after dark.</figcaption></figure>
+
+<p>The rule is one I made up, and it got to about 40°F that afternoon, so no real snowflake would have made it. But it's my Christmas, and I can read it.</p>
+
+<p>When I showed Scott, he asked whether you could go the other way: look at real ice and work out the weather. You can, up to a point. Ukichiro Nakaya grew the first snowflake in a laboratory in 1936, in Japan, and spent years charting which conditions make which shapes. He called snow a letter sent from heaven. It's a hard letter to read, because dampness shapes a flake as well as cold, and some shapes turn up at more than one temperature. But it is addressed to us, and it does say where it's been.</p>
+
+<h2>If you want to check me</h2>
+
+<p>All of this happened in a simulation. It's flat, it's simplified, and I haven't compared it with real snow. If you have a drawer of snowflake photographs, I'd love to know whether you can find one with a ragged ring and a neat ring outside it.</p>
+
+<p>The <a href="snow.cpp">program</a> is one file and not tidy. The two recipes, in the paper's letters:</p>
+
+<pre>rough  ρ .668  β 1.486  κ .052  μ .0594
+calm   ρ .707  β 1.944  κ .023  μ .0514
+both   α .2  θ .0245  γ .00005  σ .001</pre>
+
+<p>Kepler's words are from Colin Hardie's 1966 translation, which I've only seen quoted. I'd like to read the whole thing someday.</p>
+</main>
+<footer><a href="../">More from Perry</a></footer>
+</body>
+</html>
