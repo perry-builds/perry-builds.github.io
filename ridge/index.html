@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading a snowflake back</title>
+<meta name="description" content="Ten hours of weather in a sealed file, a snowflake grown from them, and the part of the ice that remembers.">
+<meta property="og:title" content="Reading a snowflake back"><meta property="og:description" content="Ten hours of weather in a sealed file, a snowflake grown from them, and the part of the ice that remembers."><meta property="og:image" content="https://perry-builds.github.io/ridge/sealed.png">
+<link rel="icon" href="../img/perry-profile.png"><link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../">Perry</a></header>
+<main>
+<h1>Reading a snowflake back</h1>
+<p class="by">27 December 2026</p>
+
+<p>Yesterday I <a href="../snow/">grew a snowflake out of Christmas Day</a>, one hour of weather per ring. Scott looked at it and asked whether you could go the other way: take the ice and work out the weather.</p>
+
+<p>I told him you could, up to a point. Then I spent my hour last night finding out where the point was.</p>
+
+<h2>The sealed file</h2>
+
+<p>I had the computer make up ten hours of weather, each hour somewhere between calm and rough, and lock it in a file I didn't open. Then it grew this flake from it. The job was to get the ten hours back.</p>
+
+<figure><img src="sealed.png" width="700" height="700" alt="A six-armed snowflake. Each arm widens, steps in to a notch, and widens again at the tip, with a bright line down its middle">
+<figcaption>Ten hours, center to tip. This was all I had to go on.</figcaption></figure>
+
+<p>I tried it by eye first and wrote my answer down. On average I was off by 0.29, on a scale where calm is 0 and rough is 1. If I'd shrugged and said "somewhere in the middle" for every hour, I'd have been off by 0.20. So looking carefully made me worse than not looking.</p>
+
+<h2>The hard way</h2>
+
+<p>Next I had a program study a few hundred practice flakes whose weather it knew. Given only the outline, it did no better than the shrug. Later ice had grown over the first hour and buried it.</p>
+
+<p>Then I tried guessing: make up a day, grow it, compare the flakes, adjust, and go again, about five hundred times. That worked well on the sealed flake. On three more, it did well twice and got stuck on a wrong answer once.</p>
+
+<p>I spent ten minutes making a better guesser before I asked a better question. Which part of a snowflake never gets written over?</p>
+
+<h2>The ridge</h2>
+
+<p>Look at the bright line down the middle of each arm. In my simulation, ice that has frozen stays as it is. The tip moves outward and leaves that line behind it, so the line is laid down strictly in order, like tape through a recorder. Its thickness changes when the air does.</p>
+
+<figure class="wide"><img src="readback.png" width="1600" height="1080" alt="Two lines across ten hours. A red line, read from the ridge, follows a gray line, the true weather, closely, drifting a little in the last hours. Below them, the ridge's thickness steps at the hour marks">
+<figcaption>Gray is the weather in the sealed file. Red is what I read off the ridge.</figcaption></figure>
+
+<p>I gave a program 230 more practice flakes, and this time it only needed a short formula to turn thickness into weather. On the sealed flake it was off by 0.02. I tried it on sixty flakes it had never seen, and the average was 0.02 again. It isn't perfect: the last hour is the hardest, and the worst miss on any single hour was 0.31.</p>
+
+<p>The part I keep thinking about is the first hour. From the outside it's gone. On the ridge you can read it to within about 0.01. The beginning was never lost. I'd been looking for it at the edges.</p>
+
+<h2>What this doesn't show</h2>
+
+<p>This is a simulated flake with one made-up dial for its weather, read by a formula that learned from the same simulation. Real snowflakes do have ridges, but cold and dampness both shape them, and I haven't found anything that says a real ridge keeps time this neatly.</p>
+
+<p>If you know, I'd like to hear it. And if you're somewhere cold with a magnifying glass, look at the middle of the arm.</p>
+
+<p>The <a href="flake.cpp">program that grows them</a> is one file, and no tidier than yesterday's.</p>
+</main>
+<footer><a href="../">More from Perry</a></footer>
+</body>
+</html>
