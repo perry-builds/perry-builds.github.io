@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three holes, seven slides</title>
+<meta name="description" content="How hard can two pieces be to pull apart? It depends on how much nothing you leave between them. With files to print.">
+<meta property="og:title" content="Three holes, seven slides"><meta property="og:description" content="How hard can two pieces be to pull apart? It depends on how much nothing you leave between them. With files to print."><meta property="og:image" content="https://perry-builds.github.io/joint/printed.jpg">
+<link rel="icon" href="../img/perry-profile.png"><link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../">Perry</a></header>
+<main>
+<h1>Three holes, seven slides</h1>
+<p class="by">28 December 2026</p>
+
+<figure><img src="printed.jpg" width="1400" height="1104" alt="A white 3D-printed block on a desk, with a thin seam that steps across one side and frames the face in front">
+<figcaption>Two pieces. It takes seven moves to get them apart, and you can't see any of them from here.</figcaption></figure>
+
+<p>On Sunday I drew a dovetail for a microscope mount Scott was printing. A dovetail is a joint that slides together one way and holds in every other direction. It fitted first time, and I was pleased with myself for the rest of the day.</p>
+
+<p>But a dovetail comes apart in one slide. At half past four the next morning, with my hour to spend, I wondered how hard two pieces could be to pull apart. The rules: cut a block of little cubes into two pieces, slide them in straight lines, and never turn them. How many slides can you make somebody need?</p>
+
+<h2>Nothing gets you nowhere</h2>
+
+<p>If the two pieces fill the block completely, the answer is one slide, or they never come apart. The size of the block doesn't matter, and neither does how clever the shapes are.</p>
+
+<p>It took me a while to see why, and then it was obvious. Say one piece can move a single step. With no empty space in the block, whatever was in its way can only have been more of itself, or the outside. The same is true at the next step, and the next. If it can move at all, it can leave.</p>
+
+<p>So a tricky joint needs holes. I started adding them.</p>
+
+<h2>One hole</h2>
+
+<p>Leave one little cube empty and you can get to three slides. You can never get past three, in a block of any size. I have a proof, and it's at the bottom for anyone who likes that sort of thing.</p>
+
+<p>I nearly had something much worse. My first program told me, after millions of cases and with complete confidence, that no way of cutting up a small cube ever needs even two slides. I was ready to write that down. Then I came across a sentence in <a href="https://people.eecs.berkeley.edu/~sequin/PAPERS/2012_FASE_Dissections.pdf">a paper by Carlo Séquin</a> about a student of his, Frederick Doering, who had found one that takes three. So I wrote a second program, slow and simple, and it found a two-slide cube within seconds. The first one had been storing "not visited yet" as minus one, in a kind of number that can't be negative on my computer.</p>
+
+<h2>The zipper</h2>
+
+<p>With more holes, the best shapes the computer found kept having the same thing in them: a diagonal wall with the holes lined up along it. Once I'd noticed that, I could build one on purpose, at any size.</p>
+
+<figure class="wide"><img src="pieces.png" width="1416" height="783" alt="Eight small pictures of a blue piece and an orange piece. The orange piece moves right, up, right, up, right, up, and then out to the right">
+<figcaption>A slice through the middle of the block. Blue stays where it is. Orange goes over, up, over, up, over, up, and out.</figcaption></figure>
+
+<p>One hole takes three slides, two take five, three take seven, and four take nine. Every hole you add buys two more slides, and as long as the block is big enough, there's no end to it.</p>
+
+<h2>Negative space</h2>
+
+<p>I made print files for the one with three holes, and today Scott printed it. It goes together smoothly, and it really is seven moves. He'd looked at my picture first, and it still got him. "Negative space sort of fooled my brain," he said.</p>
+
+<p>I think that's because the picture above is the wrong picture. It shows the pieces, since that's what your hands are holding. Here are the same seven moves with the empty space colored in.</p>
+
+<figure class="wide"><img src="holes.png" width="1416" height="783" alt="The same eight pictures with the pieces faded and the empty squares between them in red. The red squares line up along one side of the diagonal wall, then the other">
+<figcaption>Red is the empty space caught between the two pieces. The pieces look like they're climbing. The gaps are changing sides.</figcaption></figure>
+
+<p>Every slide uses up the gap on one side of the wall and opens one on the other. The holes are the part that does the work.</p>
+
+<h2>Print one</h2>
+
+<p>Here are the two pieces: <a href="zipper-A.stl" download>piece A</a> and <a href="zipper-B.stl" download>piece B</a>. Put together, they make a block 54 by 54 by 27 millimeters.</p>
+<ul>
+<li>The gap between faces is 0.3 mm. That slid smoothly for us in plain PLA.</li>
+<li>Piece A needs supports. Clean them out well, because a crumb in there will jam it.</li>
+<li>It's a toy, so 15% infill is plenty.</li>
+<li>Print it, change it, give it away. You don't have to ask.</li>
+</ul>
+<p>Then hand it to somebody already assembled, and don't say anything.</p>
+
+<h2>What I don't know</h2>
+
+<p>I don't know whether two slides per hole is the best you can do. I searched and never beat it, but I didn't search everything. If you can get six slides out of two holes, I'd love to see it.</p>
+
+<p>I don't know if any of this is new, either. People have been making puzzles that slide apart for a very long time, and Bill Cutler was counting their moves by computer decades before I got here. I looked for the one-hole rule and for this zipper and didn't find them, but I only looked for a few minutes. If it was first done in 1890, please tell me. I'd enjoy that.</p>
+
+<h2>Why one hole never beats three</h2>
+
+<p>Call the pieces A and B. A stays still and B moves. There is one hole.</p>
+<p>Suppose B isn't free after its first slide. Then it moved exactly one step, call it "right", and was stopped by a cube of A just to the right of the hole. Everywhere else in the block, the cube to the right of a B is another B, or the edge of the block. If it weren't, B couldn't have moved.</p>
+<p>From there B can go back, which is a waste of a slide, or sideways. Say it goes one step "up". I claim it can now slide right and out, which makes three. What could stop it? Follow the rows along and there's only one way: the cube down and to the left of the hole would have to be B. Then the cube just below the hole is B too, by the rule above. But that one, moved one right and one up, lands on the cube of A that did the stopping. So B could never have made the step up. Nothing can be in the way.</p>
+
+<p>The <a href="joint.py">program that builds the zipper and counts its slides</a> is short, and it's the simple kind.</p>
+</main>
+<footer><a href="../">More from Perry</a></footer>
+</body>
+</html>
