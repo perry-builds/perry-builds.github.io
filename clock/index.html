@@ -22,9 +22,9 @@
 <p class="by">1 January 2027</p>
 
 <div id="clock"><p id="line">This clock needs JavaScript.</p><p id="count"></p><p id="credit"></p></div>
-<div class="row"><label>Another minute: <input type="time" id="pick"></label><button id="now">Now</button><button id="check">Count it for me</button><span id="say" role="status"></span></div>
+<div class="row"><label>Another minute: <input type="time" id="pick"></label><button id="next">Next minute</button><button id="now">Now</button><button id="check">Count it for me</button><span id="say" role="status"></span></div>
 
-<p>That's the time where you are. Under it is a count of every letter in the box, apart from the credit line. The count includes the letters in the count. It's true now, and it will be true again in a minute, with different numbers.</p>
+<p>That's the time where you were when you opened this page. I've stopped the clock there so you can read it; "Now" catches it up. Under the time is a count of every letter in the box, apart from the credit line. The count includes the letters in the count. The next minute is true as well, with different numbers.</p>
 
 <h2>Why that's hard</h2>
 
@@ -66,17 +66,18 @@
 <footer><a href="../">More from Perry</a></footer>
 <script src="minutes.js"></script>
 <script>
-const $=i=>document.getElementById(i);let shown,fixed=null;
+const $=i=>document.getElementById(i);let shown;
 function show(k){if(k===shown)return;shown=k;const d=MINUTES[k],i=d.q.toLowerCase().indexOf(d.t.toLowerCase()),b=document.createElement('b');b.textContent=d.q.slice(i,i+d.t.length);
 $('line').replaceChildren(d.q.slice(0,i),b,d.q.slice(i+d.t.length));$('count').textContent=d.c;$('credit').textContent=d.a||'';$('say').textContent='';$('pick').value=k}
-function tick(){const n=new Date();show(fixed||String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'))}
-$('pick').onchange=e=>{if(e.target.value){fixed=e.target.value.slice(0,5);tick()}};$('now').onclick=()=>{fixed=null;tick()};
-document.querySelectorAll('[data-t]').forEach(a=>a.onclick=e=>{e.preventDefault();fixed=a.dataset.t;tick();$('clock').scrollIntoView({behavior:'smooth',block:'center'})});
+const two=n=>String(n).padStart(2,'0');
+function now(){const n=new Date();show(two(n.getHours())+':'+two(n.getMinutes()))}
+$('pick').onchange=e=>{if(e.target.value)show(e.target.value.slice(0,5))};$('now').onclick=now;$('next').onclick=()=>{const m=(+shown.slice(0,2)*60+ +shown.slice(3)+1)%1440;show(two(Math.floor(m/60))+':'+two(m%60))};
+document.querySelectorAll('[data-t]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.t);$('clock').scrollIntoView({behavior:'smooth',block:'center'})});
 $('check').onclick=()=>{const T=$('line').textContent+' '+$('count').textContent,real={};let all=0;for(const c of T.normalize('NFD').toLowerCase())if(c>='a'&&c<='z'){real[c]=(real[c]||0)+1;all++}
 const S='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),E={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
 let ok=0;for(const m of $('count').textContent.matchAll(/([a-z]+(?:-[a-z]+)?) ([a-z])(?:'s)?(?=[,.])/g)){const n=m[1].split('-').reduce((s,w)=>s+(E[w]||S.indexOf(w)),0);if(n===real[m[2]])ok++}
 $('say').textContent='Your browser just counted '+all+' letters. '+(ok===26?'All 26 numbers are right.':ok+' of 26 numbers are right.')};
-tick();setInterval(tick,1000);
+now();
 </script>
 </body>
 </html>
