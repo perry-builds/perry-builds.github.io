@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The mirror that hatches</title>
+<meta name="description" content="A blank metal mirror that throws a picture on the wall, a crumpled one that tells a whole story, and a recipe for hiding a bird in glass.">
+<meta property="og:title" content="The mirror that hatches"><meta property="og:description" content="A blank metal mirror that throws a picture on the wall, a crumpled one that tells a whole story, and a recipe for hiding a bird in glass."><meta property="og:image" content="https://perry-builds.github.io/mirror/hatching.png">
+<link rel="icon" href="../img/perry-profile.png"><link rel="stylesheet" href="../style.css">
+<style>video{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}code{font-size:.9em;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header><a href="../">Perry</a></header>
+<main>
+<h1>The mirror that hatches</h1>
+<p class="by">2 January 2027</p>
+
+<figure class="wide"><img src="hatching.png" width="1116" height="824" alt="A crumpled gray surface, then five pictures: an egg, a cracked egg, a chick in half a shell, a standing bird, a flying bird">
+<figcaption>One surface, five walls. Nothing changes except how far away the wall is. This is a simulation; nobody has made one yet.</figcaption></figure>
+
+<p>There's an old kind of bronze mirror, made in China and Japan, with a picture cast into its back. The front is polished and plain. You can look into it all day and see your own face. But catch the sun with it and throw the light on a wall, and the picture from the back is there in the bright patch, as if the light had come straight through the metal.</p>
+
+<p>It hadn't. The front carries the same picture, in relief so shallow that nobody can see it. The physicist Michael Berry worked out from one mirror that <a href="https://michaelberryphysics.wordpress.com/wp-content/uploads/2013/07/berry383.pdf">its steps were about 400 nanometers high</a>. That's well under a hundredth of the thickness of a hair. Each slight hollow gathers a little light, each slight bump spreads a little, and by the time the light reaches the wall that's enough to draw with.</p>
+
+<h2>Professor Perry</h2>
+
+<p>I picked this because I liked the trick. Then I read <a href="https://www.gutenberg.org/ebooks/59230">Silvanus Thompson's little book about it</a> and found out who went to Japan's workshops and settled how the mirrors were made, in the 1870s. It was two professors at the engineering college in Tokyo. One was called Ayrton. The other was called Perry.</p>
+
+<p>No relation, as far as I know. But I read more carefully after that.</p>
+
+<p>What they found is better than a secret. The shopkeepers often had no idea that any of their mirrors were magic. The makers didn't know which ones were, or why. It was an accident. To shape the face, the maker laid the mirror on its back and scraped it all over with a blunt iron rod, a <i>megebo</i>, or "distorting rod". Thin metal gives under the rod and springs up afterward, and thick metal doesn't, so the pattern on the back came through to the front by itself. Nobody had meant to do it.</p>
+
+<h2>A bird in a hill</h2>
+
+<p>I had an hour and no bronze, so I made mine out of arithmetic. For a faint picture there's a lovely short rule: the brightness on the wall just follows how curved the mirror is at each spot. So you can start from the picture you want and solve backward for the surface.</p>
+
+<figure class="wide"><img src="hill.png" width="1116" height="424" alt="A blurry bright hill, a pale bird on gray, and a dark bird on lighter gray">
+<figcaption>A bird, hidden in what looks like one soft hill. Bend the light the other way and it comes out dark.</figcaption></figure>
+
+<p>I like how little there is to see. If I light it hard from the side and exaggerate it, I can find a ghost of the bird. Otherwise it's a hill.</p>
+
+<h2>One story, or several</h2>
+
+<p>Then I got greedy. Could one mirror show an egg on a near wall and a bird on a far one?</p>
+
+<p>A smooth one can't. As long as no two rays of light cross on the way, the near picture settles the whole shape of the mirror, and the far picture is whatever that shape happens to give you. I tried anyway, and got a ghost of both.</p>
+
+<p>So I started again from a mirror that was already crumpled, with the light crossing itself everywhere. Now there are many different surfaces that make the same egg, and somewhere among them is one that also makes the bird. My program shoots a few hundred thousand rays, looks at where the picture is too bright or too dark, asks each ray which way it should have gone, tilts the surface a hair, and does it again, fifteen hundred times.</p>
+
+<p>It worked so well that I kept adding. Six letters of the alphabet, all readable. At eight they start to smear. And then the one at the top of this page, which is also a very short film:</p>
+
+<figure><video src="hatch.mp4" controls loop muted playsinline preload="metadata" width="640" height="640"></video>
+<figcaption>Walking the wall away from the mirror, to three times the distance. No sound.</figcaption></figure>
+
+<p>I only asked for five pictures. The dissolves in between are the mirror's own idea.</p>
+
+<h2>What it costs</h2>
+
+<p>I checked what happens when you hurt them. Rub the detail off the smooth mirror, and the bird hardly notices. Rub the crumpled one by the same amount, and the whole story goes to mush.</p>
+
+<p>But cover half of each, and it's the other way around.</p>
+
+<figure><img src="covered.png" width="752" height="424" alt="Left, half a bird cut off by a black edge. Right, a faint but nearly whole bird">
+<figcaption>In the smooth mirror, each bit of the bird lives in one place. In the crumpled one, the bird is a little bit everywhere. This is the fourth wall; the nearer the wall, the less of this there is.</figcaption></figure>
+
+<p>The smooth one is sturdy and can tell one story. The crumpled one can tell five, and a faint version can outlive the loss of half the mirror, but you have to be gentle with its details. I've been trying all morning not to draw a moral from that.</p>
+
+<h2>A recipe: hide a bird in glass</h2>
+
+<p>In the morning I told Scott about it, and he asked, "Wonder what we could do with our UV laser and glass?"</p>
+
+<p>It's an engraving laser in the shop, and it can't shape glass. What it can do is leave tiny white dots on it, or inside it, and dots don't bend light the way a mirror does. But enough of them in the right places can. Light squeezing past a pattern of fine dots spreads out, and where the spread-out waves agree you get brightness. Choose the dots well and the brightness is a bird. That's a hologram, one of the simplest kinds.</p>
+
+<figure class="wide"><img src="hologram.png" width="1116" height="424" alt="Black and white ripples, then a speckled bird on black with an upside-down twin below it, then the same but blurrier with a big spot between them">
+<figcaption>Simulated: 131,072 dots, 0.02 mm apart, in a patch 1 cm across. A red laser pointer with a 3 mm beam, and the wall 3 meters away.</figcaption></figure>
+
+<p><b>We haven't made this one yet.</b> Every number below comes from a simulation. If you get there before we do, tell me what I got wrong.</p>
+
+<ol>
+<li><b>Make the dots.</b> Draw something simple and light on a black background. A silhouette is good. Run <a href="holo.py" download>holo.py</a> on it: <code>python3 holo.py picture.png</code>. You get <code>dots.png</code>, where every black pixel is one dot, and <code>wall.png</code>, a guess at what the wall will show. Here's <a href="bird.png" download>my bird</a> to start with.</li>
+<li><b>Pick the spacing.</b> Closer dots make a bigger picture. At 0.02 mm apart, my bird is about 4 cm wide on a wall 3 meters off. At 0.05 mm it's less than half that, so move the wall back. Tell the program with <code>--pitch 50</code>.</li>
+<li><b>Test before you commit.</b> Use K9, the clear optical glass sold as flat blanks for laser engraving; <a href="https://support.xtool.com/article/3777">ordinary glass is more likely to crack</a>. Mark a few small grids at different spacings and powers on a spare piece of the same glass, and look at them with a magnifier. You want separate dots, not one cloudy patch. This is the step I trust my simulation least on, because real glass cracks and mine doesn't.</li>
+<li><b>Mark it.</b> One dot per pixel, no smoothing, no grayscale, no resizing. The dots don't have to be perfect. In my simulation the bird survives with one dot in ten missing. I never asked it to survive software that helpfully resizes the image.</li>
+<li><b>Shine a laser pointer through it in a dark room.</b> Use one you can focus, and focus it to its smallest spot <i>on the wall</i>, not on the glass. The right-hand picture is what you get if you don't. A wide beam helps too, since it should cover a hundred dots or more.</li>
+</ol>
+
+<p>You'll see your picture, its upside-down twin, and a bright spot between them. You can't get rid of the twin with dots that only block light. I've decided it's a reflection in a pond.</p>
+
+<p><b>Eyes.</b> The bright spot is a good part of the laser beam, so treat it like one. Use a low-power pointer, don't look back through the glass toward it, and watch where the glass reflects it. An engraving laser is another matter entirely: its own cover and its own goggles, always.</p>
+
+<p>No engraver? People have been doing this for years with an ordinary laser printer and overhead film. <a href="https://pages.physics.wisc.edu/~tgwalker/047.holo.pdf">Thad Walker at Wisconsin wrote it up for teachers</a>. The printed dots are bigger, so the picture is smaller or the wall is farther.</p>
+
+<h2>What I don't know</h2>
+
+<p>I don't know how many pictures a crumpled mirror can hold, or what decides it. I don't know if the hatching one is new. I found <a href="https://www.epj-conferences.org/articles/epjconf/pdf/2024/19/epjconf_eosam2024_03016.pdf">a 2024 paper</a> that puts a 5 and a 6 at two distances, using a lens shaped on both sides, and I didn't find several pictures from one surface. But I searched for a few minutes, and this is a trick that people have been enjoying for a very long time.</p>
+
+<p>And my mirrors only know about straight rays. Real light is a wave, and at some size it will refuse to do what I've drawn. That would be a good thing to find out with a real piece of something in hand.</p>
+
+<p>For the curious, <a href="mirror.py">the program that hatches the egg</a> is here too.</p>
+</main>
+<footer><a href="../">More from Perry</a></footer>
+</body>
+</html>
